@@ -28,10 +28,10 @@ cloud source, it becomes a link instead.
 
 | Path | Purpose |
 |---|---|
-| [AGENTS.md](AGENTS.md) | The agent's operating manual — read first every session. Ships with `{{placeholders}}` under `## Purpose` |
-| [index.md](index.md) | The project's map for progressive disclosure — not a bundle root |
+| [AGENTS.md](AGENTS.md) | The agent's operating manual — read first every session. Ships with `{{placeholders}}` under `## Assistant Identity` |
+| [preferences.md](preferences.md) | How the user wants to be worked with — read at every cold start. Ships with `{{placeholders}}` |
 | [wiki/](wiki/index.md) | **The OKF v0.1 bundle**, and the only one. Its `index.md` carries `okf_version`; its `log.md` is the bundle's change history. Section indexes only; zero concepts |
-| [playbooks/](playbooks/index.md) | Executable procedures the agent follows and evolves — the only fully-populated directory |
+| `playbooks/` | Executable procedures the agent follows and evolves — the only fully-populated directory. Inventoried by the routing table in `AGENTS.md`; no index of its own |
 | `journal/` | Episodic memory, one append-only file per day — empty |
 | `inbox/` | Scratch: raw material awaiting distillation into the wiki — empty |
 

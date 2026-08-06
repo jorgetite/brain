@@ -1,27 +1,23 @@
 ---
-type: Playbook
-title: Meeting Prep
-description: Build a one-page prep note for a calendar event — objective, context, likely positions, questions to ask.
-triggers: ["a named meeting or calendar event to prepare for", "prep me for X", "what do I need to know before X"]
-inputs: a calendar event (named by the user, or picked from today's calendar)
-tags: [meetings, prep]
-timestamp: 2026-08-05
-status: active
+name: meeting-prep
+description: Build a one-page prep note for a calendar event — objective, context, likely positions, questions to ask. Use when the user names a meeting or event to prepare for, or asks what they need to know before one.
 ---
 
 # Meeting Prep
 
 One page the user can read walking into the room and leave knowing what they came to say.
 
+Takes a calendar event, named by the user or picked from today's calendar.
+
 ## Procedure
 
 1. **Fetch live:** the invite (time, attendees, agenda/description); attached or linked
    documents — read via connector, never copy contents; attendees' recent relevant
    activity where a tracker or search connector exists.
-2. **From wiki** (consult indexes first): [person](/wiki/people/index.md) concepts for
-   each attendee; [project](/wiki/projects/index.md) and [client](/wiki/clients/index.md)
-   concepts in scope; prior [decisions](/wiki/decisions/index.md) and `# Open questions`
-   touching this meeting.
+2. **From wiki** (consult indexes first): person concepts for each attendee
+   (`wiki/people/index.md`); project and client concepts in scope
+   (`wiki/projects/index.md`, `wiki/clients/index.md`); prior decisions
+   (`wiki/decisions/index.md`) and `# Open questions` touching this meeting.
 3. **Compose one page:** Objective (why this meeting matters now) · Context (live +
    wiki, cited) · My likely positions · Questions to ask · Links.
 4. **Record:** journal entry, kind `meeting` (pre-meeting) — after the meeting the
@@ -31,7 +27,3 @@ One page the user can read walking into the room and leave knowing what they cam
 
 - If a person concept doesn't exist for a significant attendee, that broken link is a
   prompt to create one during the next ingest.
-
-# History
-
-- 2026-08-05 — Initial version (bootstrap).

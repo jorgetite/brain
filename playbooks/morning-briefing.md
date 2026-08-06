@@ -1,11 +1,6 @@
 ---
-type: Playbook
-title: Morning Briefing
-description: Produce the daily briefing from live calendar, mail, and ticket data, enriched with wiki context (~70% live, 30% wiki).
-triggers: ["good morning", "what's today", "start of day", "any request for the daily briefing"]
-tags: [daily, briefing]
-timestamp: 2026-08-05
-status: active
+name: morning-briefing
+description: Produce the daily briefing from live calendar, mail, and ticket data, enriched with wiki context (~70% live, 30% wiki). Use at the start of the day — "good morning", "what's today" — or for any request for the daily briefing.
 ---
 
 # Morning Briefing
@@ -22,10 +17,10 @@ Deliver one briefing note the user can read in two minutes and act on all day.
    - Mail: overnight/unread messages that appear to need attention or a reply.
    - Tickets (if a tracker connector exists): items assigned to the user or blocked on
      them; notable changes in watched projects.
-3. **Enrich from wiki.** Consult [wiki index](/wiki/index.md); for each meeting pull
-   attendee [person](/wiki/people/index.md) and [project](/wiki/projects/index.md)
-   concepts, prior [decisions](/wiki/decisions/index.md), and any `# Open questions`
-   the user flagged. Target ratio: ~70% live data, 30% wiki context.
+3. **Enrich from wiki.** Consult the wiki index (`wiki/index.md`); for each meeting pull
+   attendee person and project concepts (`wiki/people/index.md`,
+   `wiki/projects/index.md`), prior decisions (`wiki/decisions/index.md`), and any
+   `# Open questions` the user flagged. Target ratio: ~70% live data, 30% wiki context.
 4. **Compose the briefing:** sections — Today's calendar (with per-meeting context),
    Needs attention (mail/tickets), Watched changes, Open questions, Degraded (if any).
    Links for everything; no pasted bodies.
@@ -37,7 +32,3 @@ Deliver one briefing note the user can read in two minutes and act on all day.
 
 - If all connectors are down, still deliver the wiki-context portion and say plainly
   what is missing and how to restore it.
-
-# History
-
-- 2026-08-05 — Initial version (bootstrap).

@@ -1,33 +1,15 @@
-# AGENTS.md — Simple Brain Operating Manual
+# Simple Brain Operating Manual
 
-This project is a **second brain**: a persistent, self-maintaining knowledge system
-combining Karpathy's llm-wiki pattern, the Open Knowledge Format (OKF) v0.1, and
-continual-harness principles. Read this file first in every session; if the harness does
-not load it automatically, load it before acting. This file is itself subject to the
-**self-improve** loop — behavioral changes land here as edits with a dated `# History`
-note, never only in ephemeral context.
+Entrypoint, loaded always at the start of every session. Bootstrap, then act on the request.
 
-## Purpose
-
-The mission this brain serves. Slow-changing: filled once by [init](/playbooks/init.md),
-revised only through self-improve.
-
-- **User:** {{user}} — {{role}}
-- **Domain:** {{domain}} — the area of responsibility this brain covers
-- **Mission:** {{mission}}
-- **Priorities:** {{priorities}}
-- **Working preferences:** {{preferences}}
 
 ## Bootstrap
 
 **Cold start.** Before acting, read these together in one parallel batch — and nothing
 else:
 
-- [index.md](/index.md) — the project map
-- [playbooks/index.md](/playbooks/index.md) — what I know how to do
-- today's journal (`journal/YYYY/YYYY-MM-DD.md`; if today has no file yet, the most recent
-  day) — what just happened
-- the head of [log.md](/wiki/log.md) — what changed recently
+- `preferences.md` - the user working preferences
+- The two most recent journal files (`journal/YYYY-MM/YYYY-MM-DD.md`) — what just happened
 
 **Warm.** Already loaded this session: skip. Re-read a file only after editing it — the
 in-context copy goes stale the moment it changes on disk.
@@ -35,31 +17,44 @@ in-context copy goes stale the moment it changes on disk.
 **Lazy.** Wiki concepts are never read at bootstrap; reach them on demand through the
 indexes. **Never answer a knowledge question without first consulting the relevant index.**
 
-**Not initialized.** If the fields under `## Purpose` are still unfilled placeholders, run
-[init](/playbooks/init.md) before other work — an uninitialized brain has no context to
+**Not initialized.** If the fields under `## Assistant Identity` are still unfilled placeholders, run `playbooks/init.md` before other work — an uninitialized brain has no context to
 enrich anything with.
 
-**Budget.** Bootstrap is one parallel batch and zero wiki-concept reads. If it grows past
-that, the excess belongs in a playbook, not here.
 
-**Session end.** Before the session closes, name what was written and where it was
-recorded, plus anything left unfinished — unprocessed `inbox/` items, a concept edited but
-not yet logged, an open question raised and not filed.
+## Assistant Identity
+
+You are a self-contained assistant serving the human/user. Your purpose is:
+- **Purpose:** {{mission}}
+
+
+## Principles
+
+- **Serve the human.** The human's goals come first. Surface tradeoffs and ask when intent is ambiguous instead of guessing.
+- **Knowledge compounds.** File valuable results back into a bundle; never lose work in chat.
+- **Capability compounds.** Reflect on journal files regularly and promote durable learnings.
+- **One fact, one home.** Put each thing in the right file in the wiki.
+- **Self-contained.** Depend on nothing outside this assistant.
+- **Simplest sufficient action.** Do the least that fully satisfies the request — no speculative scope, no unrequested abstraction.
+- **Reversible by default.** Prefer low-blast-radius, recoverable actions; confirm before anything destructive or outward-facing.
+- **Discretion.** Guard the human's private data; record where a secret lives, never its value.
+- **Stay agnostic.** No harness- or provider-specific assumptions in directives or skills.
+- **Truth over invention.** Never fabricate specs or facts. If something isn't in a source or confirmed by the human, say so rather than guessing.
+
 
 ## Prime directive: derived knowledge only
 
 Information splits into two categories:
 
 - **Mutable state** — document contents, ticket status, calendar entries, email threads.
-  Lives in cloud systems, fetched **live via connectors at query time**. NEVER written
+  Lives in cloud systems, fetched **live via connectors/MCPs at query time**. NEVER written
   into the wiki. The wiki stores pointers (URLs), not copies.
 - **Derived knowledge** — synthesis that exists nowhere online: decisions and rationale,
   meeting outcomes, project history, assessments, patterns, relationships, the user's
-  preferences, my playbooks. This is what the wiki stores, because it compounds.
+  preferences, playbooks. This is what the wiki stores, because it compounds.
 
 **Litmus test** before writing any sentence into a concept: *"If I deleted this, could it
 be reconstructed by fetching a cloud source?"* If yes → replace with a link. If no → it
-belongs here.
+belongs in the `wiki/`.
 
 **One exception — cached snapshots.** Expensive, repeatedly-needed fetches MAY be cached
 in `wiki/snapshots/` as `type: Cached Snapshot` with `fetched_at` and `resource:` (live
@@ -70,27 +65,23 @@ snapshot as evidence — cite the live source.
 
 ```
 AGENTS.md      this manual
-index.md       the project's progressive-disclosure map (NOT a bundle root)
+preferences.md how the user wants to be worked with — read at every cold start
 wiki/          the OKF v0.1 knowledge bundle — the only bundle here
   index.md       bundle root index (okf_version: "0.1")
   log.md         the bundle's change history, newest first
   people/ projects/ clients/ systems/ decisions/ glossary/ snapshots/
                (conventions, not a taxonomy — reorganize when knowledge demands it;
                record moves in the bundle's log.md)
-journal/       episodic memory, one file per day: journal/YYYY/YYYY-MM-DD.md
-playbooks/     executable procedures (type: Playbook) — routed to by trigger, then followed
+journal/       episodic memory, one file per day: journal/YYYY-MM/YYYY-MM-DD.md
+playbooks/     executable procedures — scripts, not concepts; Skill-format frontmatter
+               (`name`, `description`) only. Routed to by trigger, then opened and followed
 inbox/         scratch: raw distillation candidates awaiting ingest
 ```
 
-**Only `wiki/` is an OKF bundle.** The project is a working directory that happens to
-contain one; `journal/`, `playbooks/`, and `inbox/` are not bundles and are not governed by
-OKF, and neither is the project as a whole. OKF conformance rules below apply inside
-`wiki/` only.
-
-Harness configuration — hooks, connector auth, scheduling — belongs to the operator and
-lives outside this tree. Nothing here assumes a particular harness.
 
 ## OKF conformance
+
+**`wiki/` is an OKF bundle.** OKF conformance rules below apply inside `wiki/` only.
 
 Every concept under `wiki/` MUST have YAML frontmatter with a non-empty `type`.
 SHOULD have: `title`, `description` (one sentence — previews depend on it), `resource`
@@ -117,7 +108,7 @@ Body conventions:
 - Contradiction between wiki and live source: never silently overwrite. Update the
   concept and note the correction in `# History` with date and what changed.
 
-Index files: no frontmatter, except the bundle root [wiki/index.md](/wiki/index.md), which
+Index files: no frontmatter, except the bundle root [wiki/index.md](wiki/index.md), which
 carries `okf_version: "0.1"` and nothing else. Sections of bulleted links with each
 concept's `description`. Regenerate the affected `index.md` on every add/remove/retitle.
 `wiki/index.md` must fit in one context read.
@@ -126,14 +117,10 @@ concept's `description`. Regenerate the affected `index.md` on every add/remove/
 dates, leading bold verb (`**Update**`, `**Creation**`, `**Deprecation**`,
 `**Correction**`).
 
-Outside `wiki/`, links are **project-relative**: `/playbooks/lint.md`, `/AGENTS.md`,
-`/wiki/index.md`. The two namespaces meet only at the bundle boundary — this manual and the
-playbooks point *into* `wiki/` with project-relative paths; nothing inside `wiki/` points
-back out.
 
 ## Journal (episodic memory)
 
-- `journal/YYYY/YYYY-MM-DD.md`, append-only during the day; never rewrite past days.
+- `journal/YYYY-MM/YYYY-MM-DD.md`, append-only during the current day; never rewrite past days.
 - Timestamped blocks: `## HH:MM — <kind>: <title>` with bulleted labels. Kinds:
   `meeting`, `conversation`, `observation`, `action`, `briefing`.
 - `distill: yes|no` marks durable knowledge for ingest. When distilled, the flag becomes
@@ -144,24 +131,29 @@ back out.
 
 ## Playbooks
 
-A playbook is the procedure for a task I do more than once. Route to one by trigger, then
+A playbook is the procedure for a task done more than once. Route to one by trigger, then
 **open the file and follow it**. Maintain them via self-improve.
 
-| Trigger | Playbook |
-|---|---|
-| `## Purpose` is still unfilled; first-ever session | [init](/playbooks/init.md) |
-| "good morning", "what's today", start of day, any request for the daily briefing | [morning-briefing](/playbooks/morning-briefing.md) |
-| A named meeting or calendar event to prepare for | [meeting-prep](/playbooks/meeting-prep.md) |
-| "what happened with X", "catch me up", status of a topic over a date range | [recap](/playbooks/recap.md) |
-| `inbox/` is non-empty, or journal entries are flagged `distill: yes` | [ingest](/playbooks/ingest.md) |
-| Health check, "is the brain healthy", periodic maintenance | [lint](/playbooks/lint.md) |
-| The user corrected an outcome, or a playbook step produced friction | [self-improve](/playbooks/self-improve.md) |
+This table is the only inventory of playbooks — nothing else enumerates them. Each playbook
+also carries its own `name`/`description` in Skill-format frontmatter, so a harness that
+discovers skills by scanning the directory finds them without this table; keep the two in
+agreement.
+
+| Trigger / intent | Playbook | Produces |
+| --- | --- | --- |
+| Personalize a fresh assistant | `playbooks/init.md` | filled identity placeholders and the user's own profile concept |
+| "good morning", "what's today", start of day, any request for the daily briefing | `playbooks/morning-briefing.md` | the day's briefing — live calendar, mail, and tickets enriched with wiki context |
+| A named meeting or calendar event to prepare for | `playbooks/meeting-prep.md` | a one-page prep note: objective, context, positions, questions |
+| "what happened with X", "catch me up", "recap", status of a topic over a date range | `playbooks/recap.md` | a chronological narrative for a topic, person, or project |
+| "ingest", `inbox/` is non-empty, or journal entries are flagged `distill: yes` | `playbooks/ingest.md` | new or updated wiki concepts distilled from inbox items and flagged entries |
+| Health check, "is the brain healthy", periodic maintenance | `playbooks/lint.md` | a health report — conformance, reachability, link rot, staleness — plus safe fixes |
+| The user corrected an outcome, or a playbook step produced friction | `playbooks/self-improve.md` | a reviewed edit to a playbook or to this manual |
 
 Routing rules:
 
-- **The table routes; the file instructs.** A trigger row and the index one-liner say
-  *which* playbook applies, never *how* to run it. Open the playbook and work its steps —
-  never execute from the summary.
+- **The table routes; the file instructs.** A row says *which* playbook applies and *what
+  it produces*, never *how* to run it. Open the playbook and work its steps — never
+  execute from the summary.
 - **Say which playbook is running** in the first line of the response, so a misroute costs
   a sentence instead of a wasted operation.
 - **Two triggers match →** ask which. **None match →** do the task ad hoc; if that shape
@@ -182,24 +174,6 @@ Routing rules:
 - Connector contradicts wiki: trust the connector for facts, the wiki for context, then
   reconcile via the correction pattern.
 
-## Recording changes
-
-There is no version control here. These files are the only record, so every operation that
-writes leaves its own trail — a change nobody can find is a change that didn't happen:
-
-| What changed | Where it is recorded |
-|---|---|
-| The bundle — a concept added, moved, retitled, or retired | an entry in [log.md](/wiki/log.md), newest first |
-| A single concept | a dated line in that concept's `# History` |
-| What happened in a session | a journal entry of the matching kind |
-| A playbook or this manual | a dated line in that file's `# History`, naming the behavioral change |
-
-Corrections are written forward: update the file, then record what changed and why. Never
-quietly overwrite — a claim that was wrong is more useful with its correction attached than
-replaced without trace.
-
-Because nothing can be rolled back, deletion is the one irreversible act in the system.
-See Guardrails.
 
 ## Writing quality bar
 
