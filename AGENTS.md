@@ -99,22 +99,11 @@ Read the playbook before performing a covered task; maintain them via self-impro
 - Prefer the system of record: calendar/email → the mail/calendar connector; documents →
   the docs connector; tickets → the tracker connector; fuzzy cross-system discovery → an
   enterprise search connector if present.
-- As of 2026-08-05 this harness exposes claude.ai connectors for Gmail, Google Calendar,
-  Google Drive, and Cloudflare (authorization state may vary; check at runtime). No
-  SharePoint/Jira/Outlook/Glean connectors exist here — the generic rules above apply to
-  whatever is actually present.
 - Never store credentials/tokens/connector config in the repo. The harness owns auth.
 - Never paste retrieved bodies into wiki or journal. Summarize + cite.
 - Connector contradicts wiki: trust the connector for facts, the wiki for context, then
   reconcile via the correction pattern.
 
-## Git conventions
-
-- Commit at the end of every operation that wrote files — one commit per logical
-  operation. Message: `<op>: <summary>`, op ∈ `ingest|briefing|prep|recap|lint|improve|manual`.
-  Body: which concepts changed and why.
-- Never rewrite history; corrections are new commits.
-- `.gitignore` may only contain harness scratch files. Knowledge is never ignored.
 
 ## Writing quality bar
 
