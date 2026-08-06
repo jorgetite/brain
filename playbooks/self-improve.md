@@ -40,7 +40,7 @@ Capability compounds the same way knowledge does: one reviewed edit at a time.
 # History
 
 - 2026-08-06 — Dropped the commit step and the "versioned file" framing: the assistant does
-  not use version control, so `# History` lines and [log.md](/log.md) are the whole record.
+  not use version control, so `# History` lines and [log.md](/wiki/log.md) are the whole record.
   Strengthened step 2 (propose before applying) and step 4 (edit in place) accordingly.
 - 2026-08-06 — Added step 3, the dependency check before removing anything from AGENTS.md,
   after a trim orphaned a step in every playbook.

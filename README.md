@@ -29,12 +29,16 @@ cloud source, it becomes a link instead.
 | Path | Purpose |
 |---|---|
 | [AGENTS.md](AGENTS.md) | The agent's operating manual — read first every session. Ships with `{{placeholders}}` under `## Purpose` |
-| [index.md](index.md) | OKF bundle root index, the map for progressive disclosure |
-| [log.md](log.md) | Update history, newest first — empty until init |
+| [index.md](index.md) | The project's map for progressive disclosure — not a bundle root |
+| [wiki/](wiki/index.md) | **The OKF v0.1 bundle**, and the only one. Its `index.md` carries `okf_version`; its `log.md` is the bundle's change history. Section indexes only; zero concepts |
 | [playbooks/](playbooks/index.md) | Executable procedures the agent follows and evolves — the only fully-populated directory |
-| `wiki/` | The knowledge bundle: people, projects, clients, systems, decisions, glossary, snapshots. Section indexes only; zero concepts |
 | `journal/` | Episodic memory, one append-only file per day — empty |
 | `inbox/` | Scratch: raw material awaiting distillation into the wiki — empty |
+
+Only `wiki/` is an OKF bundle. The project is a working directory that contains one;
+`playbooks/`, `journal/`, and `inbox/` are ordinary directories, and the project as a whole
+is not a bundle. Links inside `wiki/` are bundle-relative — a leading `/` means `wiki/` —
+so the bundle can be lifted out intact; links everywhere else are project-relative.
 
 ## Creating an assistant from this template
 
@@ -53,5 +57,5 @@ entries, and its own playbook edits.
 
 Plain text files are the entire stack — no database, no version control, no credentials in
 the tree. Because nothing can be rolled back, the assistant records rather than reverts:
-bundle changes land in `log.md`, concept changes in a dated `# History` line, and what
+bundle changes land in `wiki/log.md`, concept changes in a dated `# History` line, and what
 happened in the day's journal entry. Deletion always asks first.

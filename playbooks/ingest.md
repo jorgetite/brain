@@ -28,7 +28,7 @@ The compilation step: raw episodic material → durable wiki knowledge.
      with live sources): ask the user rather than guessing; record uncertainty
      explicitly if unresolved.
 3. **Bookkeeping:** regenerate affected `index.md` files; add entries to
-   [log.md](/log.md) naming which concepts changed and why; flip each processed journal
+   [log.md](/wiki/log.md) naming which concepts changed and why; flip each processed journal
    flag to `distilled: <date>` in place; delete processed inbox files (confirm with the
    user first — deletion cannot be undone, so confirm the content landed in a concept
    before removing its source).

@@ -23,11 +23,11 @@ revised only through self-improve.
 **Cold start.** Before acting, read these together in one parallel batch — and nothing
 else:
 
-- [index.md](/index.md) — the bundle map
+- [index.md](/index.md) — the project map
 - [playbooks/index.md](/playbooks/index.md) — what I know how to do
 - today's journal (`journal/YYYY/YYYY-MM-DD.md`; if today has no file yet, the most recent
   day) — what just happened
-- the head of [log.md](/log.md) — what changed recently
+- the head of [log.md](/wiki/log.md) — what changed recently
 
 **Warm.** Already loaded this session: skip. Re-read a file only after editing it — the
 in-context copy goes stale the moment it changes on disk.
@@ -70,15 +70,22 @@ snapshot as evidence — cite the live source.
 
 ```
 AGENTS.md      this manual
-index.md       bundle root index (okf_version: "0.1") — the progressive-disclosure map
-log.md         update history, newest first
-wiki/          OKF knowledge bundle: people/ projects/ clients/ systems/ decisions/
-               glossary/ snapshots/ (conventions, not a taxonomy — reorganize when
-               knowledge demands it; record moves in log.md)
+index.md       the project's progressive-disclosure map (NOT a bundle root)
+wiki/          the OKF v0.1 knowledge bundle — the only bundle here
+  index.md       bundle root index (okf_version: "0.1")
+  log.md         the bundle's change history, newest first
+  people/ projects/ clients/ systems/ decisions/ glossary/ snapshots/
+               (conventions, not a taxonomy — reorganize when knowledge demands it;
+               record moves in the bundle's log.md)
 journal/       episodic memory, one file per day: journal/YYYY/YYYY-MM-DD.md
 playbooks/     executable procedures (type: Playbook) — routed to by trigger, then followed
 inbox/         scratch: raw distillation candidates awaiting ingest
 ```
+
+**Only `wiki/` is an OKF bundle.** The project is a working directory that happens to
+contain one; `journal/`, `playbooks/`, and `inbox/` are not bundles and are not governed by
+OKF, and neither is the project as a whole. OKF conformance rules below apply inside
+`wiki/` only.
 
 Harness configuration — hooks, connector auth, scheduling — belongs to the operator and
 lives outside this tree. Nothing here assumes a particular harness.
@@ -96,20 +103,33 @@ Body conventions:
 
 - Headings, lists, tables over prose walls. Conventional sections where applicable:
   `# Current understanding`, `# History`, `# Open questions`, `# Citations`.
-- Cross-link with bundle-relative links: `[Title](/wiki/projects/x.md)`. Broken links are
-  tolerated — they mark not-yet-written knowledge; treat one as a prompt to consider
-  writing the target.
+- Cross-link with **bundle-relative** links, where a leading `/` means the bundle root
+  `wiki/` — not the project root. A concept linking to another concept writes
+  `[Title](/projects/x.md)`, never `/wiki/projects/x.md`. This is what keeps the bundle
+  self-contained: lift `wiki/` out of this project and its links still resolve.
+- **Links stay inside the bundle.** A concept never links out to `AGENTS.md`, a playbook,
+  or a journal entry — those live in a different namespace and would break on export.
+  Reach outward material by naming it, or cite the live URL.
+- Broken internal links are tolerated — they mark not-yet-written knowledge; treat one as a
+  prompt to consider writing the target.
 - Every factual claim sourced from a cloud system gets a numbered citation to the
   **live** URL in `# Citations`.
 - Contradiction between wiki and live source: never silently overwrite. Update the
   concept and note the correction in `# History` with date and what changed.
 
-Index files: no frontmatter (except bundle root), sections of bulleted links with each
+Index files: no frontmatter, except the bundle root [wiki/index.md](/wiki/index.md), which
+carries `okf_version: "0.1"` and nothing else. Sections of bulleted links with each
 concept's `description`. Regenerate the affected `index.md` on every add/remove/retitle.
-Root `index.md` must fit in one context read.
+`wiki/index.md` must fit in one context read.
 
-`log.md`: date-grouped, newest first, ISO dates, leading bold verb (`**Update**`,
-`**Creation**`, `**Deprecation**`, `**Correction**`).
+`wiki/log.md`: the bundle's reserved change history — date-grouped, newest first, ISO
+dates, leading bold verb (`**Update**`, `**Creation**`, `**Deprecation**`,
+`**Correction**`).
+
+Outside `wiki/`, links are **project-relative**: `/playbooks/lint.md`, `/AGENTS.md`,
+`/wiki/index.md`. The two namespaces meet only at the bundle boundary — this manual and the
+playbooks point *into* `wiki/` with project-relative paths; nothing inside `wiki/` points
+back out.
 
 ## Journal (episodic memory)
 
@@ -169,7 +189,7 @@ writes leaves its own trail — a change nobody can find is a change that didn't
 
 | What changed | Where it is recorded |
 |---|---|
-| The bundle — a concept added, moved, retitled, or retired | an entry in [log.md](/log.md), newest first |
+| The bundle — a concept added, moved, retitled, or retired | an entry in [log.md](/wiki/log.md), newest first |
 | A single concept | a dated line in that concept's `# History` |
 | What happened in a session | a journal entry of the matching kind |
 | A playbook or this manual | a dated line in that file's `# History`, naming the behavioral change |

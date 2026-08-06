@@ -33,7 +33,7 @@ Scheduled (or on-demand) health check over the whole bundle.
    **Never auto-delete or archive** — propose; the user confirms. There is no undo, so a
    fix that isn't obviously safe is a proposal, not a fix.
 3. Record what was touched: a dated `# History` line on each concept whose frontmatter
-   changed, and one [log.md](/log.md) entry for the sweep as a whole. A silent mechanical
+   changed, and one [log.md](/wiki/log.md) entry for the sweep as a whole. A silent mechanical
    edit is indistinguishable later from knowledge that was always wrong.
 4. Append a lint report to today's journal (kind `observation`, `distill: no`)
    summarizing findings, fixes applied, and fixes proposed but not taken.

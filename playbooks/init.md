@@ -59,7 +59,7 @@ calendar dump.
    Both return nothing, or only fields the user deliberately left open.
 
 6. **Record.** Journal entry, kind `action`, `distill: no` (the knowledge already landed in
-   the wiki); entry in [log.md](/log.md) naming the concepts seeded.
+   the wiki); entry in [log.md](/wiki/log.md) naming the concepts seeded.
 
 ## Notes
 
