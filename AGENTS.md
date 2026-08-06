@@ -2,10 +2,10 @@
 
 This repository is a **second brain**: a persistent, self-maintaining knowledge system
 combining Karpathy's llm-wiki pattern, the Open Knowledge Format (OKF) v0.1, and
-continual-harness principles. It is loaded into context at session start by the hook in
-`.claude/settings.json`; if it somehow isn't, read it before acting. This file is itself
-subject to the **self-improve** loop — behavioral changes land here as reviewable git
-commits, never only in ephemeral context.
+continual-harness principles. Read this file first in every session; if the harness does
+not load it automatically, load it before acting. This file is itself subject to the
+**self-improve** loop — behavioral changes land here as reviewable git commits, never only
+in ephemeral context.
 
 ## Purpose
 
@@ -77,8 +77,10 @@ wiki/          OKF knowledge bundle: people/ projects/ clients/ systems/ decisio
 journal/       episodic memory, one file per day: journal/YYYY/YYYY-MM-DD.md
 playbooks/     executable procedures (type: Playbook) — routed to by trigger, then followed
 inbox/         scratch: raw distillation candidates awaiting ingest
-.claude/       harness config: the session-start hook that loads this manual. No knowledge.
 ```
+
+Harness configuration — hooks, connector auth, scheduling — belongs to the operator and
+lives outside this tree. Nothing here assumes a particular harness.
 
 ## OKF conformance
 

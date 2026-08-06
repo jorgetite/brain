@@ -11,9 +11,9 @@ status: active
 
 # Init
 
-Turn a domain-neutral bundle into *this user's* brain. Run once. Every other playbook
-depends on the context this one establishes — a briefing with nothing to enrich from is
-just a calendar dump.
+Turn a freshly cloned template into *this user's* brain. Run once, as the first operation
+after cloning and wiring up the harness. Every other playbook depends on the context this
+one establishes — a briefing with nothing to enrich from is just a calendar dump.
 
 ## Procedure
 
@@ -30,9 +30,10 @@ just a calendar dump.
    Ask in one pass, not one question at a time. Anything the user declines to answer stays
    a `{{placeholder}}` — an honest gap beats a plausible invention.
 
-2. **Fill `## Purpose` in [AGENTS.md](/AGENTS.md).** Replace `{{user}}`, `{{role}}`,
-   `{{domain}}`, `{{mission}}`, `{{priorities}}`, `{{preferences}}`. Keep it to the
-   section's ~6 lines: it loads every session, so detail belongs in the wiki, not here.
+2. **Fill the placeholders.** In [AGENTS.md](/AGENTS.md) `## Purpose`: `{{user}}`,
+   `{{role}}`, `{{domain}}`, `{{mission}}`, `{{priorities}}`, `{{preferences}}`. In
+   [index.md](/index.md): `{{domain}}`. Keep Purpose to its ~6 lines — it loads every
+   session, so detail belongs in the wiki, not there.
 
 3. **Seed the user's profile concept** at `wiki/people/<name>.md`, `type: Person` — role,
    responsibilities, working preferences, and what they care about, under
@@ -46,14 +47,15 @@ just a calendar dump.
    line citing the interview (`per user, <date>`). Stubs are fine — broken links mark
    knowledge not yet written. Regenerate each affected `index.md`.
 
-5. **Verify** that no placeholder survives in the section — scope the grep to `## Purpose`,
+5. **Verify** that no placeholder survives — scope the AGENTS.md grep to `## Purpose`,
    since the manual mentions placeholders elsewhere:
 
    ```sh
    sed -n '/^## Purpose/,/^## Bootstrap/p' AGENTS.md | grep '{{'
+   grep '{{' index.md
    ```
 
-   Returns nothing, or only fields the user deliberately left open.
+   Both return nothing, or only fields the user deliberately left open.
 
 6. **Record.** Journal entry, kind `action`, `distill: no` (the knowledge already landed in
    the wiki); entry in [log.md](/log.md).
