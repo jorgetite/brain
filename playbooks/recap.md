@@ -2,6 +2,8 @@
 type: Playbook
 title: Recap
 description: Answer "what happened with X?" — chronological narrative for a topic, person, or project over a date range.
+triggers: ["what happened with X", "catch me up", "status of a topic over a date range"]
+inputs: a topic/person/project, and a date range (default: last 7 days)
 tags: [recap, journal]
 timestamp: 2026-08-05
 status: active
@@ -9,7 +11,7 @@ status: active
 
 # Recap
 
-Input: a topic/person/project and a date range (default: last 7 days).
+Reassemble the story from episodic memory, so nothing has to be remembered to be recovered.
 
 ## Procedure
 

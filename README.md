@@ -1,4 +1,4 @@
-# Second Brain
+# Simple Brain
 
 A persistent, self-maintaining knowledge system that acts as a work assistant, run by an
 LLM agent inside a connector-equipped harness. It combines three published patterns:

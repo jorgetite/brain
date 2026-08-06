@@ -2,6 +2,7 @@
 type: Playbook
 title: Ingest
 description: Distill inbox items and journal entries marked distill:yes into wiki concepts with citations, updated indexes, and log entries.
+triggers: ["inbox/ is non-empty", "journal entries flagged distill: yes", "the user asks to file or distill something"]
 tags: [ingest, distillation]
 timestamp: 2026-08-05
 status: active

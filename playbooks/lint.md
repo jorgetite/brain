@@ -2,6 +2,7 @@
 type: Playbook
 title: Lint
 description: Health check — OKF conformance, index reachability, URL rot, staleness flags, and snapshot expiry; propose fixes, never auto-delete.
+triggers: ["health check", "is the brain healthy", "periodic maintenance"]
 tags: [lint, maintenance]
 timestamp: 2026-08-05
 status: active
@@ -31,7 +32,7 @@ Scheduled (or on-demand) health check over the whole bundle.
 2. Apply only safe mechanical fixes (setting `status: stale`, regenerating indexes).
    **Never auto-delete or archive** — propose; the user confirms.
 3. Append a lint report to today's journal (kind `observation`, `distill: no`).
-4. Commit: `lint: <date> report`, body summarizing findings.
+4. **Commit:** `lint: <date> report`, body summarizing findings.
 
 # History
 

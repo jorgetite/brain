@@ -2,7 +2,7 @@
 okf_version: "0.1"
 ---
 
-# Second Brain — Root Index
+# Simple Brain — Root Index
 
 Persistent knowledge bundle for Jorge's work. Start here; follow links for detail.
 Operating rules live in [AGENTS.md](/AGENTS.md).
@@ -13,10 +13,10 @@ Operating rules live in [AGENTS.md](/AGENTS.md).
 
 ## Episodic memory
 
-- [Journal](/journal/2026/2026-08-05.md) — one file per day under `journal/YYYY/`; latest linked here
+- `journal/` — episodic memory, one file per day at `journal/YYYY/YYYY-MM-DD.md`; today's file is found by date, never by a link that has to be maintained
 - [Update log](/log.md) — history of changes to this bundle, newest first
 
 ## Operations
 
-- [Playbooks index](/playbooks/index.md) — executable procedures: briefing, prep, recap, ingest, lint, self-improve
+- [Playbooks index](/playbooks/index.md) — executable procedures: init, briefing, prep, recap, ingest, lint, self-improve
 - `inbox/` — raw distillation candidates awaiting the ingest playbook

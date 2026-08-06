@@ -2,6 +2,7 @@
 type: Playbook
 title: Morning Briefing
 description: Produce the daily briefing from live calendar, mail, and ticket data, enriched with wiki context (~70% live, 30% wiki).
+triggers: ["good morning", "what's today", "start of day", "any request for the daily briefing"]
 tags: [daily, briefing]
 timestamp: 2026-08-05
 status: active
