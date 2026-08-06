@@ -30,8 +30,8 @@ Deliver one briefing note the user can read in two minutes and act on all day.
    Needs attention (mail/tickets), Watched changes, Open questions, Degraded (if any).
    Links for everything; no pasted bodies.
 5. **Record:** append the briefing to today's journal as kind `briefing`
-   (`distill: no` unless it surfaced durable knowledge).
-6. **Commit:** `briefing: <date>`.
+   (`distill: no` unless it surfaced durable knowledge). The journal entry is the record —
+   nothing else to file, since a briefing reads live data rather than changing the bundle.
 
 ## Notes
 

@@ -11,9 +11,10 @@ status: active
 
 # Init
 
-Turn a freshly cloned template into *this user's* brain. Run once, as the first operation
-after cloning and wiring up the harness. Every other playbook depends on the context this
-one establishes — a briefing with nothing to enrich from is just a calendar dump.
+Turn a fresh copy of the template into *this user's* brain. Run once, as the first
+operation after copying the tree and wiring up the harness. Every other playbook depends on
+the context this one establishes — a briefing with nothing to enrich from is just a
+calendar dump.
 
 ## Procedure
 
@@ -58,14 +59,12 @@ one establishes — a briefing with nothing to enrich from is just a calendar du
    Both return nothing, or only fields the user deliberately left open.
 
 6. **Record.** Journal entry, kind `action`, `distill: no` (the knowledge already landed in
-   the wiki); entry in [log.md](/log.md).
-
-7. **Commit:** `init: personalize brain`, body naming the concepts seeded.
+   the wiki); entry in [log.md](/log.md) naming the concepts seeded.
 
 ## Notes
 
 - Re-running is not the normal path. When the domain or mission genuinely changes, that is
-  a [self-improve](/playbooks/self-improve.md) diff to `## Purpose` with a `# History`
+  a [self-improve](/playbooks/self-improve.md) edit to `## Purpose` with a `# History`
   line — not a fresh init.
 - Purpose is the *why*; the rest of AGENTS.md is the *how*. Resist letting procedure leak
   into `## Purpose`.

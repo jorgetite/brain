@@ -24,7 +24,8 @@ Reassemble the story from episodic memory, so nothing has to be remembered to be
 4. **Compose:** chronological narrative, dated events, links to journal entries, wiki
    concepts, and live sources. Distinguish confirmed facts from inferences.
 5. **Record:** journal entry, kind `action`, noting the recap was delivered (`distill: no`).
-6. **Commit:** `recap: <topic> <range>` (only if files were written).
+   If the recap surfaced durable knowledge that no concept holds yet, flag it
+   `distill: yes` for the next [ingest](/playbooks/ingest.md) rather than writing it here.
 
 # History
 

@@ -11,4 +11,4 @@ they don't instruct** — open the playbook and follow its steps. Evolve them vi
 - [Recap](/playbooks/recap.md) — chronological narrative for a topic, person, or project over a date range
 - [Ingest](/playbooks/ingest.md) — distill inbox items and flagged journal entries into wiki concepts
 - [Lint](/playbooks/lint.md) — health check: OKF conformance, index reachability, link rot, staleness
-- [Self-Improve](/playbooks/self-improve.md) — the learning loop: turn corrections and friction into playbook diffs
+- [Self-Improve](/playbooks/self-improve.md) — the learning loop: turn corrections and friction into reviewed playbook edits

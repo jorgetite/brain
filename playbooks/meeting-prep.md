@@ -26,7 +26,6 @@ One page the user can read walking into the room and leave knowing what they cam
    wiki, cited) · My likely positions · Questions to ask · Links.
 4. **Record:** journal entry, kind `meeting` (pre-meeting) — after the meeting the
    outcome gets its own entry with `distill: yes` if decisions were made.
-5. **Commit:** `prep: <meeting> <date>`.
 
 ## Notes
 

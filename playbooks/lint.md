@@ -30,10 +30,16 @@ Scheduled (or on-demand) health check over the whole bundle.
 
 1. Run all checks (script them — bash/python over the tree is fine).
 2. Apply only safe mechanical fixes (setting `status: stale`, regenerating indexes).
-   **Never auto-delete or archive** — propose; the user confirms.
-3. Append a lint report to today's journal (kind `observation`, `distill: no`).
-4. **Commit:** `lint: <date> report`, body summarizing findings.
+   **Never auto-delete or archive** — propose; the user confirms. There is no undo, so a
+   fix that isn't obviously safe is a proposal, not a fix.
+3. Record what was touched: a dated `# History` line on each concept whose frontmatter
+   changed, and one [log.md](/log.md) entry for the sweep as a whole. A silent mechanical
+   edit is indistinguishable later from knowledge that was always wrong.
+4. Append a lint report to today's journal (kind `observation`, `distill: no`)
+   summarizing findings, fixes applied, and fixes proposed but not taken.
 
 # History
 
+- 2026-08-06 — Added step 3. Lint was mutating concept frontmatter with no trail beyond the
+  journal report, which the recording rules in AGENTS.md require.
 - 2026-08-05 — Initial version (bootstrap).

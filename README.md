@@ -1,7 +1,7 @@
 # Simple Brain
 
-**A template.** This repository is the source for a second-brain assistant, not a running
-one: no identity, no knowledge, no episodic memory, no harness configuration. Clone it to
+**A template.** This project is the source for a second-brain assistant, not a running
+one: no identity, no knowledge, no episodic memory, no harness configuration. Copy it to
 create an instance, then run [init](playbooks/init.md).
 
 The assistant it produces is a persistent, self-maintaining knowledge system that acts as
@@ -13,12 +13,13 @@ three published patterns:
 - **Open Knowledge Format (OKF) v0.1** — the structural spec the wiki conforms to:
   markdown + YAML frontmatter, index files, log files, citations.
 - **Continual harness** — the agent runs recurring operations (ingest, lint, briefings,
-  self-improve) and edits its own playbooks over time, every change diffable in git.
+  self-improve) and edits its own playbooks over time, every change recorded in a dated
+  `# History` line.
 
 ## Core principle
 
 Cloud systems remain the sole source of truth for facts and documents — those are
-fetched live at query time, never mirrored here. The repo stores only **derived
+fetched live at query time, never mirrored here. The tree stores only **derived
 knowledge**: decisions and rationale, meeting outcomes, project history, assessments,
 and the agent's own procedures. If a sentence could be reconstructed by fetching a
 cloud source, it becomes a link instead.
@@ -37,7 +38,7 @@ cloud source, it becomes a link instead.
 
 ## Creating an assistant from this template
 
-1. **Clone** this repository to wherever the instance will live.
+1. **Copy** this directory to wherever the instance will live.
 2. **Wire up the harness** — connector authorization, whatever loads `AGENTS.md` at
    session start, and any scheduling for the recurring playbooks. This is the operator's
    job and lives outside the tree; nothing here assumes a particular harness.
@@ -46,10 +47,11 @@ cloud source, it becomes a link instead.
    assistant routes every request to it.
 
 From then on the instance diverges from this template: it accumulates knowledge, journal
-entries, and its own playbook edits. Improvements worth sharing back travel as ordinary
-git commits.
+entries, and its own playbook edits.
 
 ## How it works
 
-Plain text and git are the entire stack: no database, no credentials in the repo, and
-every operation ends in a commit.
+Plain text files are the entire stack — no database, no version control, no credentials in
+the tree. Because nothing can be rolled back, the assistant records rather than reverts:
+bundle changes land in `log.md`, concept changes in a dated `# History` line, and what
+happened in the day's journal entry. Deletion always asks first.
