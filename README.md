@@ -130,6 +130,7 @@ invoke them by name; you say what you want and the assistant routes to the right
 | "prep me for the 2pm" | **Meeting prep** — a one-page note: objective, context, positions, questions to ask |
 | "catch me up on Acme" | **Recap** — a chronological narrative for a topic, person, or project |
 | "ingest this" (or drop a file in `inbox/`) | **Ingest** — turns raw notes into proper wiki entries, with links back to the source |
+| "what have you learned?" / reflect | **Reflect** — reads back over recent days and queues up anything worth keeping |
 | "is the brain healthy?" | **Lint** — a checkup: broken links, entries that have gone stale, anything filed wrong |
 | *(you correct an outcome)* | **Self-improve** — turns the correction into a permanent edit |
 | *(first ever session)* | **Init** — the setup interview |
@@ -142,6 +143,60 @@ assistant writes the file, shows you the draft before saving, and registers it i
 table in [AGENTS.md](AGENTS.md). That table is the only inventory of playbooks: a file that
 isn't listed there is a capability the assistant doesn't know it has. If you write one by
 hand, add the row yourself.
+
+
+## Putting the recurring ones on a timer
+
+Three of these are worth scheduling. The rest are things you ask for when you need them.
+
+| Playbook | Good cadence | Why on a timer |
+|---|---|---|
+| **Morning briefing** | Weekdays, before you start | It's ready when you sit down instead of after you remember to ask |
+| **Reflect** | Weekly — Friday afternoon or Sunday evening | Sweeps the week's notes into `inbox/` while you can still tell what mattered |
+| **Lint** | Monthly | Catches broken links and stale entries before they pile up into a chore |
+
+Ingest deliberately isn't on the list: it runs when you put something in `inbox/`, and that
+doesn't happen on a clock. Reflect feeds it, so a weekly reflect plus an occasional "ingest
+this" keeps the wiki current on its own.
+
+### Setting one up
+
+1. Click **Scheduled** in the left sidebar, then **New task**.
+2. Pick **Create with Claude** and describe what you want, or fill in the form yourself.
+3. For the task's instructions, repeat the handshake and then say what you'd normally say:
+
+   > Read AGENTS.md in this folder and follow it. Then: good morning.
+
+   Spelling the handshake out means the task behaves identically whether or not it inherits
+   your project instructions.
+4. Set **how often** — hourly, daily, weekdays, weekly, or on demand — and when.
+5. Set the **folder** to your brain folder. That's what gives the task access to your files.
+
+Same shape for the other two: *"…Then: reflect on the past week."* and *"…Then: is the brain
+healthy?"*
+
+### The one constraint that will bite you
+
+Scheduled tasks normally run on Anthropic's machines, so they fire even with your laptop shut.
+**Tasks that need local files don't — and every task here needs local files.** So these run on
+your computer, which means:
+
+> Your machine has to be awake, with the desktop app running, at the moment the task fires.
+
+A 7am briefing on a laptop that's still closed at 7am is a briefing you don't get. Pick times
+you're realistically at your desk, or set the machine to wake beforehand. Missing one costs
+nothing — say *"good morning"* and you get the same briefing by hand.
+
+### Keeping an eye on them
+
+**Scheduled** in the sidebar shows upcoming and past runs, and lets you edit the instructions
+or the cadence, pause a task, delete it, or run one immediately without waiting for its slot.
+Results show up in Cowork for you to read, and the run is recorded in the day's journal like
+any other piece of work.
+
+Worth revisiting after the first week — the cadence you guessed at is rarely the one you
+actually want, and scheduled tasks are still rolling out, so behavior may shift.
+
 
 ## Customization
 
