@@ -167,7 +167,7 @@ agreement.
 | "what happened with X", "catch me up", "recap", status of a topic over a date range | `playbooks/recap.md` | a chronological narrative for a topic, person, or project |
 | "ingest", or `inbox/` is non-empty | `playbooks/ingest.md` | new or updated wiki concepts distilled from inbox items |
 | Health check, "is the brain healthy", periodic maintenance | `playbooks/lint.md` | a health report — conformance, reachability, link rot, staleness — plus safe fixes |
-| The user corrected an outcome, or a playbook step produced friction | `playbooks/self-improve.md` | a reviewed edit to a playbook or to this manual |
+| "too long", "that's not right", "don't do that again" — any correction of an outcome; or a playbook step produced friction | `playbooks/self-improve.md` | an edit to a playbook or to this manual |
 
 Routing rules:
 

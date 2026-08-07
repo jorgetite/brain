@@ -145,18 +145,46 @@ hand, add the row yourself.
 
 ## Customization
 
-**The easiest way to customize is to say so.** *"Too long — keep briefings to five bullets"*
-isn't a one-off request; the assistant edits the playbook, tells you exactly what it changed,
-and the new behavior sticks from then on. That loop is the `self-improve` playbook, and it is
-the intended way to tune the system. Editing files by hand works too.
+**The easiest way to customize is to say so.** Tell it *"too long — keep briefings to five
+bullets"* and it treats that as a standing preference, not a one-off: it writes the change
+down, tells you exactly what it changed, and the new behavior sticks from then on. When it
+genuinely can't tell whether you meant this once or from now on, it asks — one sentence.
 
-Four things you might change:
+That loop is the `self-improve` playbook, and it's the intended way to tune the system.
 
-| File | What it controls | When to touch it |
+### How far your correction reaches
+
+Before writing anything down, the assistant works out *how broadly you meant it* — because
+that decides where the note goes, and where it goes decides what it affects:
+
+| If you say | It's written into | So it changes |
 |---|---|---|
-| [preferences.md](preferences.md) | Your name, role, and how you want to be worked with — tone, level of detail, what to escalate versus batch | Whenever your preferences change. `init` fills it the first time |
-| [AGENTS.md](AGENTS.md) | The operating manual: identity and mission, principles, how knowledge gets filed, which playbook handles what | Rarely, and usually by asking rather than editing |
-| `playbooks/*.md` | An individual procedure | When one consistently produces the wrong shape of output |
+| "be more concise", "stop using emoji", "always flag anything urgent" | your preferences file | **everything**, starting the next time you open it |
+| "keep briefings to five bullets", "put the questions first in prep notes" | that one procedure | **just that task**, the next time it runs |
+| "always confirm before deleting anything" | the operating manual | **how it works across the board** |
+
+This is worth knowing because it's the difference between saying something once and saying it
+five times. **Phrase it as broadly as you actually mean it.** *"Keep your answers short"* will
+shorten everything; *"that recap was long"* will only ever fix recaps. If a correction could
+plausibly go either way, the assistant takes the narrower option and you can widen it later —
+so if you meant it universally and it only changed one thing, just say so.
+
+### What it won't change on its own
+
+Adjusting how something is *worded or shaped* is one thing. Changing how it *works* is
+another. Adding a step to a task, changing what a task is for, rewriting a rule in the
+operating manual — those are shown to you as before-and-after text and wait for your yes.
+There is no undo here, so they're worth a second look.
+
+### Editing the files yourself
+
+You never have to, but nothing stops you. Four you might open:
+
+| File | What it holds | When to open it |
+|---|---|---|
+| [preferences.md](preferences.md) | Your name and role, plus anything you want applied to everything — tone, level of detail, what to flag versus save for later | Whenever how you like to work changes. The setup interview fills it the first time |
+| [AGENTS.md](AGENTS.md) | The operating manual: who the assistant is, how it decides where knowledge goes, and which task each request maps to | Rarely, and usually better done by asking |
+| `playbooks/` | One task's procedure, one file each | When a particular task keeps coming out the wrong shape |
 | `wiki/` | The knowledge itself | Read it freely; leave the writing to the assistant so its links and contents pages stay in step |
 
 Two things to know before editing by hand:
@@ -164,8 +192,9 @@ Two things to know before editing by hand:
 - **There is no undo.** No version control stands behind this folder, so the assistant asks
   before deleting anything and prefers editing a section over rewriting a file. Hold yourself
   to the same standard, or put the folder in version control yourself.
-- **Keep the routing table honest.** If you add or rename a playbook, update its row in
-  `AGENTS.md`. Nothing else lists them.
+- **Tell the manual about new tasks.** If you add or rename a playbook by hand, add it to the
+  list in `AGENTS.md` as well. That list is the only place the assistant looks to find out
+  what it can do — a file missing from it might as well not exist.
 
 ## What's in the folder
 
