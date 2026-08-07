@@ -24,11 +24,9 @@ Deliver one briefing note the user can read in two minutes and act on all day.
 4. **Compose the briefing:** sections — Today's calendar (with per-meeting context),
    Needs attention (mail/tickets), Watched changes, Open questions, Degraded (if any).
    Links for everything; no pasted bodies.
-5. **Record:** append the briefing to today's journal as kind `briefing`
-   (`distill: no` unless it surfaced durable knowledge). The journal entry is the record —
-   nothing else to file, since a briefing reads live data rather than changing the bundle.
-
 ## Notes
 
+- A briefing reads live data; it changes nothing in the bundle. Its journal entry is the
+  whole record — there is nothing else to file.
 - If all connectors are down, still deliver the wiki-context portion and say plainly
   what is missing and how to restore it.

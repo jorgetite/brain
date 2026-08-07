@@ -46,7 +46,7 @@ so the bundle can be lifted out intact; links everywhere else are project-relati
 2. **Wire up the harness** — connector authorization, whatever loads `AGENTS.md` at
    session start, and any scheduling for the recurring playbooks. This is the operator's
    job and lives outside the tree; nothing here assumes a particular harness.
-3. **Run [init](playbooks/init.md).** It interviews you for identity, domain, and mission,
+3. **Run [init](playbooks/init.md).** It interviews you for identity and mission,
    fills the placeholders, and seeds your profile concept in the wiki. Until it runs, the
    assistant routes every request to it.
 

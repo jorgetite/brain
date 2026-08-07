@@ -35,5 +35,6 @@ The one thing worth checking there: every playbook's `name` matches its filename
 3. Record what was touched: a dated `# History` line on each concept whose frontmatter
    changed, and one `wiki/log.md` entry for the sweep as a whole. A silent mechanical
    edit is indistinguishable later from knowledge that was always wrong.
-4. Append a lint report to today's journal (kind `observation`, `distill: no`)
-   summarizing findings, fixes applied, and fixes proposed but not taken.
+
+A sweep reports three things: findings, fixes applied, and fixes proposed but not taken.
+The third is the one that gets dropped, and it is the one the user has to act on.

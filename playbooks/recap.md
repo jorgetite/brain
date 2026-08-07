@@ -17,6 +17,8 @@ Reassemble the story from episodic memory, so nothing has to be remembered to be
    mail threads, document changes) — cite live URLs, don't copy.
 4. **Compose:** chronological narrative, dated events, links to journal entries, wiki
    concepts, and live sources. Distinguish confirmed facts from inferences.
-5. **Record:** journal entry, kind `action`, noting the recap was delivered (`distill: no`).
-   If the recap surfaced durable knowledge that no concept holds yet, flag it
-   `distill: yes` for the next ingest (`playbooks/ingest.md`) rather than writing it here.
+
+## Notes
+
+- A recap reads; it never writes to the wiki. Durable knowledge it surfaces goes into
+  `inbox/`, so the next ingest (`playbooks/ingest.md`) writes it with citations.

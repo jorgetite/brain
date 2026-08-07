@@ -20,10 +20,10 @@ Takes a calendar event, named by the user or picked from today's calendar.
    (`wiki/decisions/index.md`) and `# Open questions` touching this meeting.
 3. **Compose one page:** Objective (why this meeting matters now) · Context (live +
    wiki, cited) · My likely positions · Questions to ask · Links.
-4. **Record:** journal entry, kind `meeting` (pre-meeting) — after the meeting the
-   outcome gets its own entry with `distill: yes` if decisions were made.
-
 ## Notes
 
+- Preparing for a meeting and capturing one are different operations. The outcome gets its
+  own entry after the meeting happens; if decisions were made, write them into `inbox/` so
+  the next ingest gives them a concept.
 - If a person concept doesn't exist for a significant attendee, that broken link is a
   prompt to create one during the next ingest.

@@ -1,6 +1,6 @@
 ---
 name: ingest
-description: "Distill inbox items and flagged journal entries into wiki concepts, with citations, regenerated indexes, and log entries. Use when the user asks to ingest, file, or distill something, when `inbox/` is non-empty, or when journal entries are flagged `distill: yes`."
+description: Distill inbox items into wiki concepts, with citations, regenerated indexes, and log entries. Use when the user asks to ingest, file, or distill something, or when `inbox/` is non-empty.
 ---
 
 # Ingest
@@ -9,8 +9,8 @@ The compilation step: raw episodic material → durable wiki knowledge.
 
 ## Procedure
 
-1. **Collect candidates:** files in `inbox/`, and journal entries with `distill: yes`
-   (grep across `journal/`).
+1. **Collect candidates:** the files in `inbox/`. That is the whole input — the journal is
+   a record of what happened, never a queue of work.
 2. **For each candidate:**
    - Apply the prime-directive litmus test (AGENTS.md): keep only what cannot be
      reconstructed from a cloud source; everything else becomes a link.
@@ -23,7 +23,6 @@ The compilation step: raw episodic material → durable wiki knowledge.
      with live sources): ask the user rather than guessing; record uncertainty
      explicitly if unresolved.
 3. **Bookkeeping:** regenerate affected `index.md` files; add entries to
-   `wiki/log.md` naming which concepts changed and why; flip each processed journal
-   flag to `distilled: <date>` in place; delete processed inbox files (confirm with the
-   user first — deletion cannot be undone, so confirm the content landed in a concept
-   before removing its source).
+   `wiki/log.md` naming which concepts changed and why; delete processed inbox files
+   (confirm with the user first — deletion cannot be undone, so confirm the content
+   landed in a concept before removing its source).

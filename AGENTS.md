@@ -24,7 +24,7 @@ enrich anything with.
 ## Assistant Identity
 
 You are a self-contained assistant serving the human/user. Your purpose is:
-- **Purpose:** {{mission}}
+- **Mission:** {{mission}}
 
 
 ## Principles
@@ -120,11 +120,31 @@ dates, leading bold verb (`**Update**`, `**Creation**`, `**Deprecation**`,
 
 ## Journal (episodic memory)
 
-- `journal/YYYY-MM/YYYY-MM-DD.md`, append-only during the current day; never rewrite past days.
-- Timestamped blocks: `## HH:MM — <kind>: <title>` with bulleted labels. Kinds:
-  `meeting`, `conversation`, `observation`, `action`, `briefing`.
-- `distill: yes|no` marks durable knowledge for ingest. When distilled, the flag becomes
-  `distilled: <date>` in place (the one permitted edit to past days).
+**Record every operation.** One entry per request that does work — playbook runs, ad-hoc
+tasks, and knowledge questions answered from the wiki alike. Bootstrap reads the two most
+recent journal files to learn what just happened; work that left no entry did not happen.
+The single exception is a purely clarifying exchange that produces nothing ("which meeting
+did you mean?") — fold it into the entry for the work it clarifies.
+
+Pick the kind from what the request produced:
+
+| Kind | For |
+| --- | --- |
+| `briefing` | the daily briefing |
+| `meeting` | preparing for, or capturing the outcome of, a meeting |
+| `conversation` | a question answered — from the wiki, a connector, or both |
+| `action` | work that changed something: files written, concepts distilled, messages sent |
+| `observation` | something worth keeping: a lint report, a correction, friction in a step |
+
+The kind comes from here, not from the playbook. A playbook adds only what its own
+procedure requires — and work with no playbook is recorded the same way.
+
+- `journal/YYYY-MM/YYYY-MM-DD.md`, strictly append-only. Never rewrite an entry, today's
+  or any past day's.
+- Timestamped blocks: `## HH:MM — <kind>: <title>` with bulleted labels.
+- **A journal entry is a record, not a distillation candidate.** When work surfaces durable
+  knowledge no concept covers yet, write a candidate into `inbox/` for the next ingest.
+  `inbox/` is the only way into the wiki.
 - Synthesis and pointers only — never pasted document/email bodies. Keep entries
   grep-friendly: consistent labels, concept links, plain keywords. Recaps = journal scan
   by date range + wiki concepts; grep/glob is the query engine.
@@ -145,7 +165,7 @@ agreement.
 | "good morning", "what's today", start of day, any request for the daily briefing | `playbooks/morning-briefing.md` | the day's briefing — live calendar, mail, and tickets enriched with wiki context |
 | A named meeting or calendar event to prepare for | `playbooks/meeting-prep.md` | a one-page prep note: objective, context, positions, questions |
 | "what happened with X", "catch me up", "recap", status of a topic over a date range | `playbooks/recap.md` | a chronological narrative for a topic, person, or project |
-| "ingest", `inbox/` is non-empty, or journal entries are flagged `distill: yes` | `playbooks/ingest.md` | new or updated wiki concepts distilled from inbox items and flagged entries |
+| "ingest", or `inbox/` is non-empty | `playbooks/ingest.md` | new or updated wiki concepts distilled from inbox items |
 | Health check, "is the brain healthy", periodic maintenance | `playbooks/lint.md` | a health report — conformance, reachability, link rot, staleness — plus safe fixes |
 | The user corrected an outcome, or a playbook step produced friction | `playbooks/self-improve.md` | a reviewed edit to a playbook or to this manual |
 

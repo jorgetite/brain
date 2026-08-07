@@ -10,8 +10,10 @@ Capability compounds the same way knowledge does: one reviewed edit at a time.
 ## Procedure
 
 1. **Capture the lesson:** append a journal entry, kind `observation`, stating what
-   happened, why the current behavior was wrong, and what should change (`distill: no`
-   — the change lands in the playbook itself, not the wiki).
+   happened, why the current behavior was wrong, and what should change — before
+   proposing anything. Append what actually changed, and where, to that same entry as you
+   apply it. Playbooks carry no changelog of their own, so this entry is the only record
+   that the behavior ever differed.
 2. **Propose the change** to the relevant playbook or to `AGENTS.md`: show the
    user the exact before/after text. Proposing before applying is the only review this
    system has — there is no diff to read afterward and no revert if it was wrong.
@@ -24,9 +26,6 @@ Capability compounds the same way knowledge does: one reviewed edit at a time.
    assistant no longer knows it has.
 4. **Apply** after approval — or immediately for trivial wording fixes. Edit the section
    in place; never rewrite a whole file to change part of it.
-5. **Record:** append what was actually changed — which file, which section, and why — to
-   the step 1 journal entry. Playbooks carry no changelog of their own, so that entry is
-   the only record that the behavior ever differed.
 
 ## Notes
 
